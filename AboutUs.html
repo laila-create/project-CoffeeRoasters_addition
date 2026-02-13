@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+
+    <title>Coffee Roasters</title>
+
+    <style type="text/tailwindcss">
+      @theme{
+        --color-cyan:#66D2CF;
+        --color-dark-cyan:#0E8784;
+        --color-dark-gray-blue:#333D4B;
+        --color-pale-orange:#FDD6BA;
+        --color-light-cream:#FEFCF7;
+        --color-gray:#83888F;
+        --color-disabled:#E2DEDB;
+
+        /* fonts */
+        --font-barlow:'Barlow', sans-serif;
+        --font-fraunces:'Fraunces', serif;
+
+        /* text-size */
+        --text-base:16px;
+        --text-base-line-height:26px;
+        --text-7xl:72px;
+        --text-7xl-line-height:72px;
+        --text-4xl:40px;
+        --text-4xl-line-height:48px;
+        --text-3xl:32px;
+        --text-3xl-line-height:36px;
+        --text-2xl:24px;
+        --text-2xl-line-height:32px;
+      }
+
+      h1{@apply font-fraunces font-black text-7xl}
+      h2{@apply font-fraunces font-black text-4xl}
+      h3{@apply font-fraunces font-black text-3xl}
+      h4{@apply font-fraunces font-black text-2xl}
+
+      body{@apply font-barlow text-dark-gray-blue text-base bg-light-cream}
+
+      nav{@apply font-barlow font-bold text-xs text-gray uppercase tracking-[0.92px] flex items-center gap-[32px]}
+
+      button{@apply bg-dark-cyan hover:bg-cyan disabled:bg-disabled text-white font-fraunces font-black py-[15px] px-[31px] rounded-md}
+
+      .flex-between{@apply flex justify-between items-center}
+      .flex-col-center{@apply flex flex-col items-center}
+
+      .cards{@apply bg-dark-cyan rounded-[8px] pt-[72px] px-[48px] pb-[48px] flex items-center flex-col space-y-[56px]}
+      .card-img{@apply w-[72px] h-[72px]}
+      .number{@apply font-fraunces font-black text-[72px] text-pale-orange}
+    </style>
+
+    <style>
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+      
+      @media (max-width: 767px) {
+        .hamburger {
+          display: flex;
+        }
+      }
+      
+      .hamburger span {
+        width: 24px;
+        height: 2px;
+        background-color: #333D4B;
+        transition: all 0.3s ease;
+        display: block;
+      }
+      
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(10px, 10px);
+      }
+      
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+      
+      .mobile-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #FEFCF7;
+        border-bottom: 1px solid #E2DEDB;
+        padding: 1rem;
+        z-index: 50;
+      }
+      
+      .mobile-menu.active {
+        display: block;
+      }
+      
+      .mobile-menu a {
+        display: block;
+        padding: 0.75rem;
+        text-decoration: none;
+        color: #83888F;
+        font-weight: 700;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.92px;
+        border-bottom: 1px solid #E2DEDB;
+      }
+      
+      .mobile-menu a:last-child {
+        border-bottom: none;
+      }
+      
+      .mobile-menu a:hover {
+        color: #0E8784;
+      }
+      
+      header {
+        position: relative;
+      }
+      
+      nav.desktop-nav {
+        display: flex;
+      }
+      
+      @media (max-width: 767px) {
+        nav.desktop-nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="flex-between py-6 px-6 md:px-12 lg:px-[81px]">
+    <img src="./images/coffee roasters.svg" alt="logo" />
+
+    <nav class="desktop-nav">
+      <a href="index.html">HOME</a>
+      <a href="./AboutUs.html">ABOUT US</a>
+      <a href="#">Create your plan</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">HOME</a>
+      <a href="./AboutUs.html">ABOUT US</a>
+      <a href="#">Create your plan</a>
+    </div>
+  </header>
+
+    <main class="container mx-auto px-6 md:px-12 lg:px-[80px]">
+
+    <section class="bg-[url('images/AboutUs.png')] 
+        min-h-[300px] md:min-h-[400px] lg:h-[450px]
+        bg-cover bg-center rounded-[10px] relative text-white">
+
+      <div class="absolute inset-0 bg-black/40 rounded-[10px]"></div>
+
+      <div class="relative z-20 space-y-6 
+          px-6 py-16 
+          md:px-12 md:py-24 
+          lg:pl-[85px] lg:pt-[137px]">
+                <h2 class="">About Us</h2>
+                <p class="max-w-[445px]">
+                    Coffeeroasters began its journey of exotic discovery in 1999, highlighting stories of coffee from
+                    around the world. We have since been dedicated to bring the perfect cup - from bean to brew - in
+                    every shipment.
+                </p>
+            </div>
+        </section>
+
+       <section class="mt-24 md:mt-32 lg:mt-[168px] 
+        flex flex-col lg:flex-row 
+        gap-12 items-center max-w-[1110px] mx-auto">
+
+      <img src="./images/OurCommitment.png" 
+           alt="Commitment" 
+           class="rounded-[10px] w-full lg:w-1/2" />
+
+      <div class="text-dark-gray-blue max-w-[540px]">
+          <h2>Our commitment</h2>
+          <p class="mt-[32px]">
+            We’re built on a simple mission and a commitment to doing good along
+            the way. We want to make it easy for you to discover and brew the
+            world’s best coffee at home. It all starts at the source. To locate
+            the specific lots we want to purchase, we travel nearly 60 days a
+            year trying to understand the challenges and opportunities in each
+            of these places. We collaborate with exceptional coffee growers and
+            empower a global community of farmers through with well above
+            fair-trade benchmarks. We also offer training, support farm
+            community initiatives, and invest in coffee plant science. Curating
+            only the finest blends, we roast each lot to highlight tasting
+            profiles distinctive to their native growing region.
+          </p>
+        </div>
+      </section>
+      <section class="bg-dark-gray-blue rounded-[10px] 
+        flex flex-col lg:flex-row 
+        gap-12 
+        px-6 py-16 
+        md:px-12 md:py-20 
+        lg:pl-[85px] lg:pt-[88px] lg:pb-[176px]
+        mt-24 md:mt-32 lg:mt-[168px] 
+        mb-24 md:mb-32 lg:mb-[168px] 
+        relative">
+        <div class="max-w-[540px]">
+          <h2 class="text-light-cream">Uncompromising quality</h2>
+          <p class="mt-[32px] opacity-80 text-light-cream">
+            Although we work with growers who pay close attention to all stages
+            of harvest and processing, we employ, on our end, a rigorous quality
+            control program to avoid over-roasting or baking the coffee dry.
+            Every bag of coffee is tagged with a roast date and batch number.
+            Our goal is to roast consistent, user-friendly coffee, so that
+            brewing is easy and enjoyable.
+          </p>
+        </div>
+        <img
+        src="./images/Quality.png"
+        alt="Absolute Quality"
+        class="rounded-[10px] w-full lg:w-[445px] lg:absolute lg:right-[35px] lg:bottom-[85px]"
+      />
+      </section>
+
+       <section class="max-w-[1045px] mx-auto">
+      <h4 class="text-gray mb-12 md:mb-20">Our headquarters</h4>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-24 text-dark-gray-blue">
+          <div>
+            <img src="./images/UK.svg" class="mb-12" />
+            <h3 class="mb-6">United Kingdom</h3>
+            <p>
+              68 Asfordby Rd<br />
+              Alcaston<br />
+              SY6 1YA<br />
+              +44 1241 918425
+            </p>
+          </div>
+
+          <div>
+            <img src="./images/Canada.svg" class="mb-12" />
+            <h3 class="mb-6">Canada</h3>
+            <p>
+              1528 Eglinton Avenue<br />
+              Toronto<br />
+              Ontario M4P 1A6<br />
+              +1 416 485 2997
+            </p>
+          </div>
+
+          <div>
+            <img src="./images/Australia.svg" class="mb-12" />
+            <h3 class="mb-6">Australia</h3>
+            <p>
+              36 Swanston Street<br />
+              Kewell<br />
+              Victoria<br />
+              +61 4 9928 3629
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-dark-gray-blue text-white 
+      mt-20 
+      py-12 
+      px-6 md:px-12 lg:px-[81px] 
+      flex flex-col lg:flex-row 
+      gap-8 
+      lg:items-center lg:justify-between">
+
+    <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-[80px]">
+      <img src="./images/Group 5.png" alt="coffee">
+
+      <nav class="flex flex-col lg:flex-row gap-4 lg:gap-[32px] text-center">
+<a href="#">HOME</a>
+<a href="#">ABOUT US</a>
+<a href="#">CREATE YOUR PLAN</a>
+</nav>
+</div>
+
+<div class="flex gap-6">
+<img src="./images/facebook.svg" alt="facebook">
+<img src="./images/twitter.svg" alt="twitter">
+<img src="./images/instagram.svg" alt="instagram">
+</div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  
+  hamburger.addEventListener('click', function() {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+  });
+  
+  // Close menu when clicking on a link
+  const menuLinks = mobileMenu.querySelectorAll('a');
+  menuLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+    });
+  });
+</script>
+  </body>
+</html>

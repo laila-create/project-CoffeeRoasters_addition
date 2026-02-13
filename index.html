@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+
+<title>Coffee Roasters</title>
+
+<style type="text/tailwindcss">
+@theme{
+--color-cyan:#66D2CF;
+--color-dark-cyan:#0E8784;
+--color-dark-gray-blue:#333D4B;
+--color-pale-orange:#FDD6BA;
+--color-light-cream:#FEFCF7;
+--color-gray:#83888F;
+--color-disabled:#E2DEDB;
+
+/* fonts*/
+--font-barlow:'Barlow', sans-serif;
+--font-fraunces:'Fraunces', serif;
+
+/* text-size*/
+--text-base:16px;
+--text-base-line-height:26px;
+--text-7xl:72px;
+--text-7xl-line-height:72px;
+--text-4xl:40px;
+--text-4xl-line-height:48px;
+--text-3xl:32px;
+--text-3xl-line-height:36px;
+--text-2xl:24px;
+--text-2xl-line-height:32px;
+}
+
+h1{@apply font-fraunces font-black text-3xl sm:text-4xl md:text-5xl lg:text-7xl}
+h2{@apply font-fraunces font-black text-2xl sm:text-3xl md:text-4xl}
+h3{@apply font-fraunces font-black text-xl sm:text-2xl md:text-3xl}
+h4{@apply font-fraunces font-black text-lg sm:text-xl md:text-2xl}
+
+body{@apply font-barlow text-dark-gray-blue text-sm sm:text-base bg-light-cream}
+
+nav{@apply font-barlow font-bold text-xs text-gray uppercase tracking-[0.92px] flex items-center gap-4 sm:gap-8 md:gap-[32px]}
+
+button{@apply bg-dark-cyan hover:bg-cyan disabled:bg-disabled text-white font-fraunces font-black py-3 sm:py-4 px-6 sm:px-[31px] rounded-md text-sm sm:text-base}
+
+.flex-between{@apply flex flex-col gap-4 sm:flex-row justify-between items-center}
+.flex-col-center{@apply flex flex-col items-center}
+.cards{@apply bg-[#0E8784] rounded-[8px] pt-8 sm:pt-12 md:pt-[72px] px-6 sm:px-8 md:px-[48px] pb-6 sm:pb-8 md:pb-[48px] flex items-center flex-col space-y-6 sm:space-y-8 md:space-y-[56px]}
+.card-img{@apply w-16 h-16 md:w-[72px] md:h-[72px]}
+.number{@apply font-fraunces font-black text-4xl sm:text-5xl md:text-[72px] text-pale-orange}
+</style>
+
+<style>
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  
+  @media (max-width: 767px) {
+    .hamburger {
+      display: flex;
+    }
+  }
+  
+  .hamburger span {
+    width: 24px;
+    height: 2px;
+    background-color: #333D4B;
+    transition: all 0.3s ease;
+    display: block;
+  }
+  
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(10px, 10px);
+  }
+  
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+  
+  .mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #FEFCF7;
+    border-bottom: 1px solid #E2DEDB;
+    padding: 1rem;
+    z-index: 50;
+  }
+  
+  .mobile-menu.active {
+    display: block;
+  }
+  
+  .mobile-menu a {
+    display: block;
+    padding: 0.75rem;
+    text-decoration: none;
+    color: #83888F;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.92px;
+    border-bottom: 1px solid #E2DEDB;
+  }
+  
+  .mobile-menu a:last-child {
+    border-bottom: none;
+  }
+  
+  .mobile-menu a:hover {
+    color: #0E8784;
+  }
+  
+  header {
+    position: relative;
+  }
+  
+  nav.desktop-nav {
+    display: flex;
+  }
+  
+  @media (max-width: 767px) {
+    nav.desktop-nav {
+      display: none;
+    }
+  }
+</style>
+
+</head>
+
+<body>
+
+<header class="flex-between py-6 px-6 md:px-12 lg:px-[81px]">
+    <img src="./images/coffee roasters.svg" alt="logo" />
+
+    <nav class="desktop-nav">
+      <a href="index.html">HOME</a>
+      <a href="./AboutUs.html">ABOUT US</a>
+      <a href="#">Create your plan</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">HOME</a>
+      <a href="./AboutUs.html">ABOUT US</a>
+      <a href="#">Create your plan</a>
+    </div>
+  </header>
+
+<main class="container mx-auto space-y-12 sm:space-y-16 md:space-y-[120px] px-4 sm:px-8 lg:px-[81px]">
+
+<section class="bg-[url('images/Bitmap.jpg')] bg-cover h-96 sm:h-[500px] md:h-[600px] rounded-[10px] flex items-center pl-4 sm:pl-8 md:pl-[85px] text-white ">
+<div class="max-w-xs sm:max-w-md md:max-w-[493px]">
+<h1 class="mb-6 sm:mb-8 md:mb-[32px]">Great coffee made simple.</h1>
+<p class="mb-8 sm:mb-12 md:mb-[56px] text-sm sm:text-base">
+Start your mornings with the world’s best coffees. 
+Try our expertly curated artisan coffees delivered directly to your door,
+at your schedule.
+</p>
+<button>Create your plan</button>
+</div>
+</section>
+
+
+<section class="text-center space-y-8 sm:space-y-12 md:space-y-[64px]">
+<img src="./images/our collection.png" alt="collection" class="mx-auto w-4/5 sm:w-auto">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+<div>
+<img src="./images/GranEspresso.png" alt="espresso" class="mx-auto mb-4 sm:mb-6 md:mb-8 w-24 sm:w-28 md:w-auto">
+<h4 class="mb-2 sm:mb-3 md:mb-4">Gran Espresso</h4>
+<p class="text-xs sm:text-sm md:text-base">Light and flavorful blend with cocoa and black pepper for an intense experience.</p>
+</div>
+
+<div>
+<img src="./images/Planalto.png" alt="planalto" class="mx-auto mb-4 sm:mb-6 md:mb-8 w-24 sm:w-28 md:w-auto">
+<h4 class="mb-2 sm:mb-3 md:mb-4">Planalto</h4>
+<p class="text-xs sm:text-sm md:text-base">Brazilian dark roast with rich and velvety body, and hints of fruits and nuts.</p>
+</div>
+
+<div>
+<img src="./images/Picollo.png" alt="picollo" class="mx-auto mb-4 sm:mb-6 md:mb-8 w-24 sm:w-28 md:w-auto">
+<h4 class="mb-2 sm:mb-3 md:mb-4">Piccollo</h4>
+<p class="text-xs sm:text-sm md:text-base">Mild and smooth blend featuring toasted almond notes and dried cherry.</p>
+</div>
+
+<div>
+<img src="./images/Danche.png" alt="danche" class="mx-auto mb-4 sm:mb-6 md:mb-8 w-24 sm:w-28 md:w-auto">
+<h4 class="mb-2 sm:mb-3 md:mb-4">Danche</h4>
+<p class="text-xs sm:text-sm md:text-base">Ethiopian hand-harvested blend with vibrant fruit notes.</p>
+</div>
+</div>
+</section>
+
+
+<section class="bg-[#2C343E] rounded-[10px] text-white  flex-col-center space-y-12 md:space-y-20 
+py-16 md:py-24 lg:py-[100px]">
+<div class="max-w-[540px] text-center space-y-[32px]">
+<h2>Why choose us?</h2>
+<p>
+A large part of our role is choosing which particular coffees will be featured 
+in our range. This means working closely with the best coffee growers to give 
+you a more impactful experience on every level.
+</p>
+</div>
+
+<div class="grid 
+    grid-cols-1 
+    md:grid-cols-2 
+    lg:grid-cols-3 
+    gap-6 md:gap-8 
+    px-6 md:px-12 lg:px-[85px]">
+<div class="cards">
+<img src="./images/coffee-bean.svg" class="card-img">
+<div class="text-center">
+<h3 class="mb-[24px]">Best quality</h3>
+<p>Discover an endless variety of the world’s best artisan 
+    coffee from each of our roasters.</p>
+</div>
+</div>
+
+<div class="cards">
+<img src="./images/gift.svg" class="card-img">
+<div class="text-center">
+<h3 class="mb-[24px]">Exclusive benefits</h3>
+<p>Special offers and swag when you subscribe, including 30% 
+    off your first shipment.</p>
+</div>
+</div>
+
+<div class="cards">
+<img src="./images/truck.svg" class="card-img">
+<div class="text-center">
+<h3 class="mb-[24px]">Free shipping</h3>
+<p>We cover the cost and coffee is delivered fast. Peak 
+    freshness: guaranteed.</p>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="space-y-12 md:space-y-[72px]">
+<h4 class="text-gray">How it works</h4>
+
+<div class="grid 
+    grid-cols-1 
+    md:grid-cols-3 
+    gap-12 md:gap-16 lg:gap-[95px]">
+<div>
+<span class="number">01</span>
+<h3 class="mb-6">Pick your coffee</h3>
+<p>Select from our evolving range of artisan coffees. Our
+     beans are ethically sourced and we pay fair prices for
+     them. There are new coffees in all profiles every month
+     for you to try out.</p>
+</div>
+
+<div>
+<span class="number">02</span>
+<h3 class="mb-6">Choose the frequency</h3>
+<p>Customize your order frequency, quantity, even your roast
+     style and grind type. Pause, skip or cancel your subscription
+     with no commitment through our online portal.</p>
+</div>
+
+<div>
+<span class="number">03</span>
+<h3 class="mb-6">Receive and enjoy</h3>
+<p>We ship your package within 48 hours, freshly roasted. Sit
+     back and enjoy award-winning world-class coffees curated to
+     provide a distinct tasting experience.</p>
+</div>
+</div>
+
+<button class="mt-[72px]">Create your plan</button>
+</section>
+
+</main>
+
+<footer class="bg-dark-gray-blue text-white 
+      mt-20 
+      py-12 
+      px-6 md:px-12 lg:px-[81px] 
+      flex flex-col lg:flex-row 
+      gap-8 
+      lg:items-center lg:justify-between">
+
+    <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-[80px]">
+    <img src="./images/Group 5.png" alt="coffee">
+
+<nav class="flex flex-col lg:flex-row gap-4 lg:gap-[32px] text-center">
+<a href="#">HOME</a>
+<a href="#">ABOUT US</a>
+<a href="#">CREATE YOUR PLAN</a>
+</nav>
+</div>
+
+<div class="flex gap-6">
+<img src="./images/facebook.svg" alt="facebook">
+<img src="./images/twitter.svg" alt="twitter">
+<img src="./images/instagram.svg" alt="instagram">
+</div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  
+  hamburger.addEventListener('click', function() {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+  });
+  
+  // Close menu when clicking on a link
+  const menuLinks = mobileMenu.querySelectorAll('a');
+  menuLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+</html>
