@@ -57,115 +57,18 @@
       .number{@apply font-fraunces font-black text-[72px] text-pale-orange}
     </style>
 
-    <style>
-      .hamburger {
-        display: none;
-        flex-direction: column;
-        gap: 6px;
-        cursor: pointer;
-        background: none;
-        border: none;
-        padding: 0;
-      }
-      
-      @media (max-width: 767px) {
-        .hamburger {
-          display: flex;
-        }
-      }
-      
-      .hamburger span {
-        width: 24px;
-        height: 2px;
-        background-color: #333D4B;
-        transition: all 0.3s ease;
-        display: block;
-      }
-      
-      .hamburger.active span:nth-child(1) {
-        transform: rotate(45deg) translate(10px, 10px);
-      }
-      
-      .hamburger.active span:nth-child(2) {
-        opacity: 0;
-      }
-      
-      .hamburger.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -7px);
-      }
-      
-      .mobile-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background-color: #FEFCF7;
-        border-bottom: 1px solid #E2DEDB;
-        padding: 1rem;
-        z-index: 50;
-      }
-      
-      .mobile-menu.active {
-        display: block;
-      }
-      
-      .mobile-menu a {
-        display: block;
-        padding: 0.75rem;
-        text-decoration: none;
-        color: #83888F;
-        font-weight: 700;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.92px;
-        border-bottom: 1px solid #E2DEDB;
-      }
-      
-      .mobile-menu a:last-child {
-        border-bottom: none;
-      }
-      
-      .mobile-menu a:hover {
-        color: #0E8784;
-      }
-      
-      header {
-        position: relative;
-      }
-      
-      nav.desktop-nav {
-        display: flex;
-      }
-      
-      @media (max-width: 767px) {
-        nav.desktop-nav {
-          display: none;
-        }
-      }
-    </style>
   </head>
   <body>
     <header class="flex-between py-6 px-6 md:px-12 lg:px-[81px]">
     <img src="./images/coffee roasters.svg" alt="logo" />
 
-    <nav class="desktop-nav">
-      <a href="index.html">HOME</a>
-      <a href="./AboutUs.html">ABOUT US</a>
-      <a href="#">Create your plan</a>
-    </nav>
+     <nav class="flex flex-col items-center gap-6 mt-6 
+              md:flex-row md:gap-8">
+    <a href="index.html">HOME</a>
+    <a href="./AboutUs.html">ABOUT US</a>
+    <a href="#">Create your plan</a>
+  </nav>
 
-    <button class="hamburger" id="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">HOME</a>
-      <a href="./AboutUs.html">ABOUT US</a>
-      <a href="#">Create your plan</a>
-    </div>
   </header>
 
     <main class="container mx-auto px-6 md:px-12 lg:px-[80px]">
@@ -244,7 +147,7 @@
        <section class="max-w-[1045px] mx-auto">
       <h4 class="text-gray mb-12 md:mb-20">Our headquarters</h4>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-24 text-dark-gray-blue">
+      <div class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-24 text-dark-gray-blue">
           <div>
             <img src="./images/UK.svg" class="mb-12" />
             <h3 class="mb-6">United Kingdom</h3>

@@ -56,94 +56,6 @@ button{@apply bg-dark-cyan hover:bg-cyan disabled:bg-disabled text-white font-fr
 .number{@apply font-fraunces font-black text-4xl sm:text-5xl md:text-[72px] text-pale-orange}
 </style>
 
-<style>
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 0;
-  }
-  
-  @media (max-width: 767px) {
-    .hamburger {
-      display: flex;
-    }
-  }
-  
-  .hamburger span {
-    width: 24px;
-    height: 2px;
-    background-color: #333D4B;
-    transition: all 0.3s ease;
-    display: block;
-  }
-  
-  .hamburger.active span:nth-child(1) {
-    transform: rotate(45deg) translate(10px, 10px);
-  }
-  
-  .hamburger.active span:nth-child(2) {
-    opacity: 0;
-  }
-  
-  .hamburger.active span:nth-child(3) {
-    transform: rotate(-45deg) translate(7px, -7px);
-  }
-  
-  .mobile-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: #FEFCF7;
-    border-bottom: 1px solid #E2DEDB;
-    padding: 1rem;
-    z-index: 50;
-  }
-  
-  .mobile-menu.active {
-    display: block;
-  }
-  
-  .mobile-menu a {
-    display: block;
-    padding: 0.75rem;
-    text-decoration: none;
-    color: #83888F;
-    font-weight: 700;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.92px;
-    border-bottom: 1px solid #E2DEDB;
-  }
-  
-  .mobile-menu a:last-child {
-    border-bottom: none;
-  }
-  
-  .mobile-menu a:hover {
-    color: #0E8784;
-  }
-  
-  header {
-    position: relative;
-  }
-  
-  nav.desktop-nav {
-    display: flex;
-  }
-  
-  @media (max-width: 767px) {
-    nav.desktop-nav {
-      display: none;
-    }
-  }
-</style>
-
 </head>
 
 <body>
@@ -151,23 +63,13 @@ button{@apply bg-dark-cyan hover:bg-cyan disabled:bg-disabled text-white font-fr
 <header class="flex-between py-6 px-6 md:px-12 lg:px-[81px]">
     <img src="./images/coffee roasters.svg" alt="logo" />
 
-    <nav class="desktop-nav">
-      <a href="index.html">HOME</a>
-      <a href="./AboutUs.html">ABOUT US</a>
-      <a href="#">Create your plan</a>
-    </nav>
+     <nav class="flex flex-col items-center gap-6 mt-6 
+              md:flex-row md:gap-8">
+    <a href="index.html">HOME</a>
+    <a href="./AboutUs.html">ABOUT US</a>
+    <a href="#">Create your plan</a>
+  </nav>
 
-    <button class="hamburger" id="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">HOME</a>
-      <a href="./AboutUs.html">ABOUT US</a>
-      <a href="#">Create your plan</a>
-    </div>
   </header>
 
 <main class="container mx-auto space-y-12 sm:space-y-16 md:space-y-[120px] px-4 sm:px-8 lg:px-[81px]">
@@ -187,7 +89,7 @@ at your schedule.
 
 <section class="text-center space-y-8 sm:space-y-12 md:space-y-[64px]">
 <img src="./images/our collection.png" alt="collection" class="mx-auto w-4/5 sm:w-auto">
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
 <div>
 <img src="./images/GranEspresso.png" alt="espresso" class="mx-auto mb-4 sm:mb-6 md:mb-8 w-24 sm:w-28 md:w-auto">
 <h4 class="mb-2 sm:mb-3 md:mb-4">Gran Espresso</h4>
@@ -226,11 +128,7 @@ you a more impactful experience on every level.
 </p>
 </div>
 
-<div class="grid 
-    grid-cols-1 
-    md:grid-cols-2 
-    lg:grid-cols-3 
-    gap-6 md:gap-8 
+<div class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 
     px-6 md:px-12 lg:px-[85px]">
 <div class="cards">
 <img src="./images/coffee-bean.svg" class="card-img">
@@ -265,10 +163,7 @@ you a more impactful experience on every level.
 <section class="space-y-12 md:space-y-[72px]">
 <h4 class="text-gray">How it works</h4>
 
-<div class="grid 
-    grid-cols-1 
-    md:grid-cols-3 
-    gap-12 md:gap-16 lg:gap-[95px]">
+<div class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3 gap-12 md:gap-16 lg:gap-[95px]">
 <div>
 <span class="number">01</span>
 <h3 class="mb-6">Pick your coffee</h3>
@@ -324,25 +219,6 @@ you a more impactful experience on every level.
 <img src="./images/instagram.svg" alt="instagram">
 </div>
 </footer>
-
-<script>
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  
-  hamburger.addEventListener('click', function() {
-    hamburger.classList.toggle('active');
-    mobileMenu.classList.toggle('active');
-  });
-  
-  // Close menu when clicking on a link
-  const menuLinks = mobileMenu.querySelectorAll('a');
-  menuLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      hamburger.classList.remove('active');
-      mobileMenu.classList.remove('active');
-    });
-  });
-</script>
 
 </body>
 </html>
